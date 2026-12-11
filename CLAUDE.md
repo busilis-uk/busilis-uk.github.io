@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A preview copy of the Busilis website (architecture & interior design studio, busilis.co.uk). It is plain hand-written static HTML with one stylesheet. There is no build step, package manager, generator, JavaScript bundle or test suite, and the folder is not a git repository.
+
+## Running it locally
+
+Every link and asset uses root-relative paths (`/assets/style.css`, `/areas/harrow/`), so the folder must be served as the web root. Opening a file with `file://` breaks styles and links.
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/. Pages are `<dir>/index.html`, so URLs end in a slash.
+
+## Deploying
+
+Upload the folder as-is to any static host (Netlify, Cloudflare Pages, GitHub Pages, S3, or the existing web server) with this folder as the site root. `404.html` is the not-found page.
+
+Before going live as the real site, undo the preview-only settings:
+- `robots.txt` is `Disallow: /`, and every page (including `404.html`) has `<meta name="robots" content="noindex, nofollow">` as the first `<head>` element. Remove both.
+- The contact forms (`contact-us/`, `fr/contact/`) post to Web3Forms with `access_key` set to `REPLACE_WITH_WEB3FORMS_KEY`. They do not work until a real key goes in.
+- Many images (38 pages) are loaded from `https://busilis.co.uk/wp-content/uploads/...`, the current WordPress site, including the homepage hero and `og:image`. If that site is replaced, those images must be downloaded into `/images/` and the URLs rewritten first.
+
+## Structure
+
+- Each page is self-contained: the header, nav, footer and JSON-LD blocks are copied into every `index.html`. A change to shared markup (nav item, footer, contact details) has to be made in every file; use `grep -rl` to find them all.
+- English pages live at the root; French pages live under `/fr/` with French slugs (`/about-us/` ↔ `/fr/a-propos/`, `/our-services/` ↔ `/fr/services/`, `/projects/` ↔ `/fr/projets/`, `/areas/` ↔ `/fr/quartiers/`). Only some pages have a French counterpart. The pairing is declared in three places that must stay in sync: each page's `<link rel="alternate" hreflang>` tags, the `xhtml:link` entries in `sitemap.xml`, and the nav's `FR`/`EN` link.
+- `/areas/*` are local SEO landing pages, one per London area; `/hampstead/`, `/tufnell-park/`, `/temair-house/` are project case studies (not to be confused with `/areas/hampstead/`).
+- `llms.txt` is a plain-language summary of the business and page list for AI crawlers; update it, together with `sitemap.xml`, when pages are added, removed or renamed.
+- Pages carry schema.org JSON-LD (`ProfessionalService`, `FAQPage`, etc.). FAQ text in JSON-LD should match the visible FAQ on the page.
+- `assets/style.css` uses CSS variables in `:root` (`--gold`, `--ink`, `--text`, `--soft`, `--max`, ...). Pages link it as `/assets/style.css?v=4`; bump the `v=` number in every page after changing the CSS so browsers drop the cached copy. Fonts are Baskervville, Inter and Jost from Google Fonts.
+- The mobile menu is a CSS-only checkbox toggle (`#nav-toggle`); the site uses no JavaScript besides JSON-LD.
