@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A preview copy of the Busilis website (architecture & interior design studio, busilis.co.uk). It is plain hand-written static HTML with one stylesheet. There is no build step, package manager, generator, JavaScript bundle or test suite, and the folder is not a git repository.
+The Busilis website (architecture & interior design studio, busilis.co.uk). It is plain hand-written static HTML with one stylesheet. There is no build step, package manager, generator, JavaScript bundle or test suite.
 
 ## Running it locally
 
@@ -18,12 +18,11 @@ Then open http://localhost:8000/. Pages are `<dir>/index.html`, so URLs end in a
 
 ## Deploying
 
-Upload the folder as-is to any static host (Netlify, Cloudflare Pages, GitHub Pages, S3, or the existing web server) with this folder as the site root. `404.html` is the not-found page.
+The site is published with GitHub Pages from the `main` branch of `busilis-uk/busilis-uk.github.io` (git remote `github`); a push to `main` redeploys it. The `CNAME` file sets the custom domain `busilis.co.uk`, so `busilis-uk.github.io` redirects there. The DNS records at the registrar decide whether visitors reach GitHub or the old WordPress server. A copy also lives on Forgejo (remote `origin`). `404.html` is the not-found page.
 
-Before going live as the real site, undo the preview-only settings:
-- `robots.txt` is `Disallow: /`, and every page (including `404.html`) has `<meta name="robots" content="noindex, nofollow">` as the first `<head>` element. Remove both.
+- The site is indexable: `robots.txt` allows everything and points at `sitemap.xml`. Only `404.html` keeps `noindex`.
+- Images formerly hot-linked from the WordPress site live in `/images/site/`. In `og:image` and JSON-LD they are absolute `https://busilis.co.uk/images/site/...` URLs; elsewhere they are root-relative.
 - The contact pages (`contact-us/`, `fr/contact/`) have no form for now; visitors use email, phone or WhatsApp. The removed form posted to Web3Forms (`https://api.web3forms.com/submit`, which works on any static host) and needs a real `access_key` if it comes back. Its styles (`.contact-form`) are still in `assets/style.css`.
-- Many images (38 pages) are loaded from `https://busilis.co.uk/wp-content/uploads/...`, the current WordPress site, including the homepage hero and `og:image`. If that site is replaced, those images must be downloaded into `/images/` and the URLs rewritten first.
 
 ## Structure
 
