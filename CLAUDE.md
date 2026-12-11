@@ -18,7 +18,7 @@ Then open http://localhost:8000/. Pages are `<dir>/index.html`, so URLs end in a
 
 ## Deploying
 
-The site is published with GitHub Pages from the `main` branch of `busilis-uk/busilis-uk.github.io` (git remote `github`); a push to `main` redeploys it. The `CNAME` file sets the custom domain `busilis.co.uk`, so `busilis-uk.github.io` redirects there. The DNS records at the registrar decide whether visitors reach GitHub or the old WordPress server. `404.html` is the not-found page.
+The site is published with GitHub Pages from the `main` branch of `busilis-uk/busilis-uk.github.io` (git remote `github`); a push to `main` redeploys it. It is served at `https://busilis-uk.github.io/` for now. The custom domain is deliberately not set yet, because setting it makes `busilis-uk.github.io` redirect to `busilis.co.uk`, which still points at the old WordPress server. At launch: change the DNS at the registrar (apex A records 185.199.108.153–185.199.111.153, `www` CNAME `busilis-uk.github.io`, leave MX/email records alone), then add a `CNAME` file containing `busilis.co.uk`, set the domain in the repo's Pages settings, and enforce HTTPS once the certificate is issued. `404.html` is the not-found page.
 
 - The site is indexable: `robots.txt` allows everything and points at `sitemap.xml`. Only `404.html` keeps `noindex`.
 - Images formerly hot-linked from the WordPress site live in `/images/site/`. In `og:image` and JSON-LD they are absolute `https://busilis.co.uk/images/site/...` URLs; elsewhere they are root-relative.
