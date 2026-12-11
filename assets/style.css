@@ -1,4 +1,9 @@
 /* © 2026 Busilis Ltd. All rights reserved. See LICENSE. */
+/* Fonts: self-hosted Latin subsets from Google Fonts, under the SIL Open Font License (assets/fonts/OFL-*.txt) */
+@font-face{font-family:Baskervville;font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/baskervville-400.woff2) format("woff2")}
+@font-face{font-family:Baskervville;font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/baskervville-400-italic.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:300 600;font-display:swap;src:url(/assets/fonts/inter-var.woff2) format("woff2")}
+@font-face{font-family:Jost;font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/jost-var.woff2) format("woff2")}
 /* Busilis – architecture & interiors */
 :root{--gold:#a89d74;--gold-text:#776b45;--ink:#000;--text:#676767;--dark:#252525;--soft:#f6f4ef;--line:#e6e2d6;--max:1180px}
 *{box-sizing:border-box}
