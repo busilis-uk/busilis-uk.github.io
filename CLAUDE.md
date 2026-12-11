@@ -18,7 +18,7 @@ Then open http://localhost:8000/. Pages are `<dir>/index.html`, so URLs end in a
 
 ## Deploying
 
-The site is published with GitHub Pages from the `main` branch of `busilis-uk/busilis-uk.github.io` (git remote `github`); a push to `main` redeploys it. The `CNAME` file sets the custom domain `busilis.co.uk`, so `busilis-uk.github.io` redirects there. The DNS records at the registrar decide whether visitors reach GitHub or the old WordPress server. A copy also lives on Forgejo (remote `origin`). `404.html` is the not-found page.
+The site is published with GitHub Pages from the `main` branch of `busilis-uk/busilis-uk.github.io` (git remote `github`); a push to `main` redeploys it. The `CNAME` file sets the custom domain `busilis.co.uk`, so `busilis-uk.github.io` redirects there. The DNS records at the registrar decide whether visitors reach GitHub or the old WordPress server. `404.html` is the not-found page.
 
 - The site is indexable: `robots.txt` allows everything and points at `sitemap.xml`. Only `404.html` keeps `noindex`.
 - Images formerly hot-linked from the WordPress site live in `/images/site/`. In `og:image` and JSON-LD they are absolute `https://busilis.co.uk/images/site/...` URLs; elsewhere they are root-relative.
@@ -33,3 +33,4 @@ The site is published with GitHub Pages from the `main` branch of `busilis-uk/bu
 - Pages carry schema.org JSON-LD (`ProfessionalService`, `FAQPage`, etc.). FAQ text in JSON-LD should match the visible FAQ on the page.
 - `assets/style.css` uses CSS variables in `:root` (`--gold`, `--gold-text`, `--ink`, `--text`, `--soft`, `--max`, ...). Use `--gold-text` for any gold text or white-on-gold fill on light backgrounds (it passes WCAG AA); the lighter `--gold` fails there and is for lines, borders and text on the dark footer only. Pages link it as `/assets/style.css?v=5`; bump the `v=` number in every page after changing the CSS so browsers drop the cached copy. Fonts are Baskervville, Inter and Jost from Google Fonts.
 - The mobile menu is a CSS-only checkbox toggle (`#nav-toggle`); below 960px the checkbox is visually hidden but stays focusable, so keyboard users can open it with Space. Never set it to `display:none` there. The site uses no JavaScript besides JSON-LD.
+- Everything is © Busilis Ltd, all rights reserved (see `LICENSE`). Every HTML page starts with `<!doctype html>` followed by a `<!-- © 2026 Busilis Ltd. All rights reserved. See LICENSE. -->` comment, and `assets/style.css` opens with the same notice. Add it to new pages, and update the year in all of them, plus `LICENSE` and the footer, together.
